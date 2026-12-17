@@ -56,12 +56,9 @@ export default function SkillsSection() {
     <section id="skills" className="py-2">
       <AnimatedSection>
         <div className="mb-8">
-          <h2 className="text-xl font-semibold text-foreground mb-2 uppercase">
+          <h2 className="text-xs tracking-wider text-muted-foreground uppercase">
             Tech Stack
           </h2>
-          <p className="text-base text-muted-foreground">
-            A selection of my recent work and contributions
-          </p>
         </div>
       </AnimatedSection>
 

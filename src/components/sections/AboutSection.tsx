@@ -1,6 +1,5 @@
-import { Briefcase, Download, Github, Globe, Mail, MapPin } from 'lucide-react'
+import { Briefcase, Download, Mail, MapPin } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
-import { FaXTwitter } from 'react-icons/fa6'
 
 export default function AboutSection() {
   return (
@@ -10,7 +9,7 @@ export default function AboutSection() {
         <img
           src="/zhaka.jpg"
           alt="Zhaka Hidayat Yasir"
-          className="size-16 rounded-full object-cover"
+          className="size-16 shrink-0 rounded-md border border-border object-cover"
         />
         <div>
           <h1 className="text-2xl font-bold text-foreground uppercase">
@@ -51,7 +50,7 @@ export default function AboutSection() {
       </p>
 
       {/* Actions */}
-      <div className="flex flex-wrap items-center gap-3 mb-8">
+      <div className="flex flex-wrap items-center gap-3">
         <a
           href="/resume.pdf"
           download
@@ -67,44 +66,6 @@ export default function AboutSection() {
           <Briefcase className="size-4" />
           <span className="text-sm">View All Projects</span>
         </Link>
-      </div>
-
-      {/* Social Icons */}
-      <div className="flex items-center gap-4">
-        <a
-          href="https://twitter.com/zhakazx"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Twitter/X"
-        >
-          <FaXTwitter className="size-5" />
-        </a>
-        <a
-          href="https://github.com/zhakazx"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="GitHub"
-        >
-          <Github className="size-5" />
-        </a>
-        <a
-          href="https://zhakazx.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Website"
-        >
-          <Globe className="size-5" />
-        </a>
-        <a
-          href="mailto:zhakazx@gmail.com"
-          className="text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Email"
-        >
-          <Mail className="size-5" />
-        </a>
       </div>
     </section>
   )

@@ -33,12 +33,9 @@ export default function ContactSection() {
     <section id="contact" className="py-2">
       <AnimatedSection>
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-foreground mb-2">
+          <h2 className="text-xs tracking-wider text-muted-foreground uppercase">
             Get In Touch
           </h2>
-          <p className="text-base text-muted-foreground max-w-2xl">
-            I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology and development.
-          </p>
         </div>
       </AnimatedSection>
 

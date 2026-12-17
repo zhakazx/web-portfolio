@@ -51,12 +51,9 @@ export default function AchievementsSection() {
     <section id="achievements" className="py-2">
       <AnimatedSection>
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-foreground mb-2 uppercase">
+          <h2 className="text-xs tracking-wider text-muted-foreground uppercase">
             Achievements
           </h2>
-          <p className="text-base text-muted-foreground">
-            Highlighting the awards and accomplishments from my journey so far.
-          </p>
         </div>
       </AnimatedSection>
 
