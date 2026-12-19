@@ -13,7 +13,7 @@ function App() {
   return (
     <>
       {/* <LoadingScreen /> */}
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen">
         <main className="w-full overflow-y-auto">
           <div className="max-w-4xl mx-auto px-6 lg:px-8 py-8 lg:py-12 space-y-8">
             <AboutSection />

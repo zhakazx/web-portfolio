@@ -1,4 +1,9 @@
-import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+} from 'react-icons/fa6'
 import { GitHubCalendar } from 'react-github-calendar'
 import { motion } from 'framer-motion'
 
@@ -52,16 +57,28 @@ export default function GitHubSection() {
             <GitHubCalendar
               username={githubUsername}
               year={new Date().getFullYear()}
-              colorScheme="light"
+              colorScheme="dark"
               blockSize={12}
               blockMargin={3}
               fontSize={12}
               theme={{
-                light: ['#ebedf0', '#d4d4d4', '#a3a3a3', '#737373', '#262626'],
-                dark: ['#ebedf0', '#d4d4d4', '#a3a3a3', '#737373', '#262626'],
+                light: [
+                  'rgba(244, 236, 223, 0.08)',
+                  '#2f2258',
+                  '#5b4b99',
+                  '#a98a4f',
+                  '#e1cea9',
+                ],
+                dark: [
+                  'rgba(244, 236, 223, 0.08)',
+                  '#2f2258',
+                  '#5b4b99',
+                  '#a98a4f',
+                  '#e1cea9',
+                ],
               }}
               style={{
-                color: '#737373',
+                color: '#c9bddc',
               }}
               labels={{
                 months: [

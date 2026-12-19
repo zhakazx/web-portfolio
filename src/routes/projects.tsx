@@ -37,7 +37,7 @@ function ProjectsPage() {
   const allProjects: Array<Project> = projectsData.all
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="mb-12">
@@ -107,7 +107,7 @@ function ProjectsPage() {
                         disabled
                         className={cn(
                           'w-full flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm',
-                          'bg-muted text-muted-foreground cursor-not-allowed'
+                          'bg-muted text-muted-foreground cursor-not-allowed',
                         )}
                         aria-label="Private project"
                       >
