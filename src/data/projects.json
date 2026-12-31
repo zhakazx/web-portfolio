@@ -1,8 +1,18 @@
 {
   "featured": [
     {
+      "id": "hris",
+      "title": "HRIS",
+      "description": "HR and attendance dashboard demo with separate views for HR, managers, and employees. Attendance, leave, and overtime go through approvals and feed into payroll and payslips.",
+      "image": "/hris.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
+    },
+    {
       "id": "lungsin",
-      "title": "Lungsin",
+      "title": "E-Commerce",
       "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
       "image": "/lungsin.jpg",
       "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
@@ -11,40 +21,40 @@
       "codeUrl": null
     },
     {
+      "id": "pos",
+      "title": "POS",
+      "description": "Point-of-sale and accounting app for small shops in a single offline file. Every sale updates the stock and posts its own journal entry, ready for the ledger, profit and loss, and balance sheet.",
+      "image": "/pos.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
+    },
+    {
       "id": "ruang-sangrai",
-      "title": "Ruang Sangrai",
+      "title": "Landing Page",
       "description": "Concept landing page for a small coffee roastery in Bandung, with a live opening-hours badge, a full menu, and a slider that shows how roast level changes the taste.",
       "image": "/ruang-sangrai.jpg",
       "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
       "isPrivate": false,
       "liveUrl": null,
-      "codeUrl": null
-    },
-    {
-      "id": "biodika",
-      "title": "Biodika",
-      "description": "Integrated CRM system for managing patient records, appointments, and billing in biodika clinic. Sync with BPJS and SATUSEHAT.",
-      "image": "/biodika.png",
-      "technologies": ["Laravel", "Livewire", "Bootstrap", "MySQL"],
-      "isPrivate": true,
-      "liveUrl": null,
-      "codeUrl": null
-    },
-    {
-      "id": "pmb-ikbkjp",
-      "title": "PMB IKBKJP",
-      "description": "The academic information system of the Kurnia Jaya Persada Health and Business Institute for speed up the academic registration process for students and universities.",
-      "image": "/pmb-ikbkjp.png",
-      "technologies": ["Laravel", "Livewire", "Bootstrap", "MySQL"],
-      "isPrivate": false,
-      "liveUrl": "https://pmb.ikbkjp.ac.id/home",
       "codeUrl": null
     }
   ],
   "all": [
     {
+      "id": "hris",
+      "title": "HRIS",
+      "description": "HR and attendance dashboard demo with separate views for HR, managers, and employees. Attendance, leave, and overtime go through approvals and feed into payroll and payslips.",
+      "image": "/hris.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
+    },
+    {
       "id": "lungsin",
-      "title": "Lungsin",
+      "title": "E-Commerce",
       "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
       "image": "/lungsin.jpg",
       "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
@@ -53,33 +63,23 @@
       "codeUrl": null
     },
     {
-      "id": "ruang-sangrai",
-      "title": "Ruang Sangrai",
-      "description": "Concept landing page for a small coffee roastery in Bandung, with a live opening-hours badge, a full menu, and a slider that shows how roast level changes the taste.",
-      "image": "/ruang-sangrai.jpg",
-      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+      "id": "pos",
+      "title": "POS",
+      "description": "Point-of-sale and accounting app for small shops in a single offline file. Every sale updates the stock and posts its own journal entry, ready for the ledger, profit and loss, and balance sheet.",
+      "image": "/pos.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript"],
       "isPrivate": false,
       "liveUrl": null,
       "codeUrl": null
     },
     {
-      "id": "biodika",
-      "title": "Biodika Clinic",
-      "description": "Integrated CRM system for managing patient records, appointments, and billing in biodika clinic. Sync with BPJS and SATUSEHAT.",
-      "image": "/biodika.png",
-      "technologies": ["Laravel", "Livewire", "MySQL"],
-      "isPrivate": true,
-      "liveUrl": "https://biodika.example.com",
-      "codeUrl": "https://github.com/zhakazx/biodika"
-    },
-    {
-      "id": "pmb-ikbkjp",
-      "title": "PMB IKBKJP",
-      "description": "The academic information system of the Kurnia Jaya Persada Health and Business Institute for speed up the academic registration process for students and universities.",
-      "image": "/pmb-ikbkjp.png",
-      "technologies": ["Laravel", "Livewire", "Bootstrap", "MySQL"],
+      "id": "ruang-sangrai",
+      "title": "Landing Page",
+      "description": "Concept landing page for a small coffee roastery in Bandung, with a live opening-hours badge, a full menu, and a slider that shows how roast level changes the taste.",
+      "image": "/ruang-sangrai.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
       "isPrivate": false,
-      "liveUrl": "https://pmb.ikbkjp.ac.id/home",
+      "liveUrl": null,
       "codeUrl": null
     }
   ]

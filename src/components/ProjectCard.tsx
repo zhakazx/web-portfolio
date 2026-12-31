@@ -21,11 +21,8 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex grow flex-col pt-4">
         <h2 className="text-xl font-medium tracking-tight">{project.title}</h2>
-        <p className="mt-2 text-[0.9375rem] leading-normal">
+        <p className="mt-2 mb-2 text-[0.9375rem] leading-normal">
           {project.description}
-        </p>
-        <p className="mt-2 mb-2 text-sm text-muted-foreground">
-          {project.technologies.join(', ')}
         </p>
 
         <div className="mt-auto flex min-h-11 flex-wrap items-center gap-x-6 ">

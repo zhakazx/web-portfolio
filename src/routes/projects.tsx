@@ -13,7 +13,7 @@ export const Route = createFileRoute('/projects')({
       path: '/projects',
       title: 'Projects - Zhaka Hidayat Yasir',
       description:
-        'Projects by Zhaka Hidayat Yasir: storefront and landing page concepts, a clinic CRM, and a university admissions system.',
+        'Projects by Zhaka Hidayat Yasir: a clothing storefront, a coffee roastery landing page, a point-of-sale app, and an HR and attendance dashboard.',
     }),
   component: ProjectsPage,
 })

@@ -29,7 +29,7 @@ export default function GitHubTile({ on }: { on: boolean }) {
           <ClientOnly>
             <GitHubCalendar
               username="zhakazx"
-              year={new Date().getFullYear()}
+              year="last"
               colorScheme="dark"
               blockSize={10}
               blockMargin={2.8}
@@ -38,7 +38,7 @@ export default function GitHubTile({ on }: { on: boolean }) {
               theme={{ light: levels, dark: levels }}
               style={{ color: 'var(--color-muted-foreground)' }}
               labels={{
-                totalCount: '{{count}} GitHub contributions in {{year}}',
+                totalCount: '{{count}} contributions in the last year',
               }}
             />
           </ClientOnly>
