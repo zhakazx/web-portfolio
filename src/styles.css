@@ -1,142 +1,670 @@
 @import 'tailwindcss';
+@import './skeleton-key.css';
 
-@theme {
-  /* Semantic color tokens derived from the midnight cloud artwork */
-  --color-background: #140a2d;
-  --color-foreground: #f4ecdf;
+/* Colours follow the nearest .noir or .ivory */
+@theme inline {
+  --font-sans: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  --color-primary: #e1cea9;
-  --color-primary-foreground: #140a2d;
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted: var(--soft);
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--line);
+}
 
-  --color-secondary: #241946;
-  --color-secondary-foreground: #f4ecdf;
+:root {
+  --skp-grotesk:
+    'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --skp-script-face:
+    'Fleur De Leah', 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT',
+    cursive;
+  --skp-hand: Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+  --skp-mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+  --pop: cubic-bezier(0.2, 1.5, 0.4, 1);
+}
 
-  --color-muted: rgba(225, 206, 169, 0.12);
-  --color-muted-foreground: #c9bddc;
+.noir {
+  --paper: #0e0e0f;
+  --ink: #f1eee8;
+  --ink-soft: #a8a59f;
+  --soft: #1f1f21;
+  --line: #3a3a3c;
+  --skp-glint: #8b9199;
+  color-scheme: dark;
+}
 
-  --color-accent: rgba(225, 206, 169, 0.14);
-  --color-accent-foreground: #f4ecdf;
+.ivory {
+  --paper: #f1eee8;
+  --ink: #0e0e0f;
+  --ink-soft: #5b5954;
+  --soft: #e0dcd3;
+  --line: #c9c5bb;
+  --skp-glint: #8b9199;
+  color-scheme: light;
+}
 
-  --color-destructive: #f87171;
-  --color-destructive-foreground: #140a2d;
+.noir,
+.ivory {
+  --skp-paper: var(--paper);
+  --skp-ink: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
 
-  --color-border: rgba(225, 206, 169, 0.25);
-  --color-ring: #e1cea9;
-
-  --color-card: rgba(20, 10, 45, 0.74);
-  --color-card-foreground: #f4ecdf;
-
-  --color-popover: #1c1235;
-  --color-popover-foreground: #f4ecdf;
-
-  /* Status colors */
-  --color-success: #86efac;
-  --color-warning: #fcd34d;
-  --color-info: #93c5fd;
-
-  /* Neutral scale */
-  --color-neutral-50: rgba(10, 5, 28, 0.65);
-  --color-neutral-100: #241946;
-  --color-neutral-200: rgba(225, 206, 169, 0.2);
-  --color-neutral-300: #857abd;
-  --color-neutral-400: #b3a6c9;
-  --color-neutral-500: #c9bddc;
-  --color-neutral-600: #d8cfe6;
-  --color-neutral-700: #e6dff0;
-  --color-neutral-800: #efecf7;
-  --color-neutral-900: #f7f5fb;
-  --color-neutral-950: #fcfbfe;
-
-  /* Radius tokens */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-
-  /* Animation tokens */
-  --animate-fade-in: fade-in 0.6s ease-out;
-  --animate-fade-out: fade-out 0.5s ease-in;
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(-0.625rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-out {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-    }
-  }
+/* The page has to show through the keyhole */
+.skp-root {
+  background: none;
 }
 
 @layer base {
+  section {
+    scroll-margin-top: 4rem;
+  }
+
   * {
     @apply border-border;
   }
 
   html {
-    color-scheme: dark;
-    scrollbar-color: #51428f #140a2d;
+    background: #0e0e0f;
+    scrollbar-color: #8b9199 #0e0e0f;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-      sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
-  body::before {
-    --backdrop-scrim: linear-gradient(
-      to bottom,
-      rgba(15, 5, 40, 0.52) 0%,
-      rgba(15, 5, 40, 0.68) 18%,
-      rgba(15, 5, 40, 0.76) 45%,
-      rgba(15, 5, 40, 0.76) 65%,
-      rgba(15, 5, 40, 0.68) 84%,
-      rgba(15, 5, 40, 0.54) 100%
-    );
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-color: var(--color-background);
-    background-image: var(--backdrop-scrim), url('/bg.jpeg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
-  }
-
-  code {
-    font-family:
-      source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    background: #8b9199;
+    color: #0e0e0f;
   }
 }
 
-@media (orientation: landscape) {
-  body::before {
-    background-image: var(--backdrop-scrim), url('/bg-wide.jpeg');
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+@utility mono {
+  font-family: var(--skp-mono);
+  font-size: 0.8125rem;
+}
+
+@utility hand {
+  font-family: var(--skp-hand);
+  font-weight: 500;
+  line-height: 1;
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.125rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.375rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.4s var(--pop);
+  &:active {
+    transform: scale(0.95);
   }
 }
 
-.bg-card {
-  backdrop-filter: blur(4px);
+@utility btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  &:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+
+@utility btn-quiet {
+  &:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* ---------- Mixed lettering: pixel capital + script ---------- */
+
+.mixed-title,
+.hero-word {
+  --size: clamp(min(4.25rem, 20vw), 11vw, 7.5rem);
+  --cell: calc(var(--size) * 0.13);
+  display: block;
+  font-size: var(--size);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pixel-letter {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--cell) * 6);
+  height: calc(var(--cell) * 7);
+}
+.pixel-letter > span {
+  position: absolute;
+  /* A hair over one cell, so neighbours leave no seam */
+  width: calc(var(--cell) + 1.5px);
+  height: calc(var(--cell) + 1.5px);
+  background: var(--ink);
+  opacity: 0.1;
+  transform: scale(0.18);
+  transition:
+    transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    opacity 160ms ease;
+}
+.pixel-letter[data-on='true'] > span {
+  opacity: 1;
+  transform: none;
+}
+
+.script {
+  display: inline-block;
+  padding: 0 0.25em 0 0.3em;
+  margin-left: -0.31em;
+  font-family: var(--skp-script-face);
+  font-weight: 400;
+  clip-path: inset(-40% 100% -50% 0);
+  transition: clip-path 1500ms 350ms cubic-bezier(0.55, 0.05, 0.3, 1);
+}
+.script[data-on='true'] {
+  clip-path: inset(-40% -10% -50% 0);
+}
+
+/* ---------- Hero ---------- */
+
+.hero .skp-par {
+  transition: translate 500ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Phones: the name is set to the full width, then the portrait sits beside the
+   role and clock, so the whole piece fits one screen. */
+.hero-grid {
+  display: grid;
+  flex-grow: 1;
+  grid-template:
+    'name name' auto
+    'role portrait' auto
+    'clock portrait' auto
+    'cta cta' auto / minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: 1rem 0.75rem;
+  padding-block: 1.25rem 1.75rem;
+}
+/* Both lines of the name are sized to end on the same right edge */
+.hero-name {
+  grid-area: name;
+  container-type: inline-size;
+}
+.hero-role {
+  grid-area: role;
+  container-type: inline-size;
+  padding-top: 0.5rem;
+}
+.hero-role > span {
+  display: block;
+  font-size: clamp(1.125rem, 16.5cqi, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.hero-cta {
+  grid-area: cta;
+}
+.hero-cta .btn {
+  flex: 1 1 auto;
+  padding-inline: 0.5rem;
+}
+.hero-clock {
+  grid-area: clock;
+  container-type: inline-size;
+  align-self: end;
+}
+.clock-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.clock-note .hand {
+  min-height: 2em;
+  font-size: clamp(1.375rem, 19cqi, 1.75rem);
+  rotate: -4deg;
+}
+.hero-portrait {
+  grid-area: portrait;
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  /* Short screens shrink the portrait rather than push the buttons off */
+  width: min(53vw, max(10rem, calc((100svh - 16rem - 52vw) * 0.72)));
+}
+.hero-word {
+  --size: 43cqi;
+  margin-bottom: -0.1em;
+}
+.hero-surname {
+  display: block;
+  font-size: 17.3cqi;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .hero-grid {
+    grid-template:
+      'name portrait' auto
+      'role portrait' auto
+      'cta portrait' auto
+      'clock portrait' auto / minmax(0, 1fr) minmax(0, 20rem);
+    align-content: center;
+    gap: 0 2.5rem;
+    padding-block: 2.5rem;
+  }
+  .hero-name {
+    container-type: normal;
+    align-self: end;
+  }
+  .hero-role {
+    padding-top: 1.25rem;
+  }
+  .hero-cta {
+    padding-top: 2rem;
+  }
+  .hero-cta .btn {
+    flex: none;
+    padding-inline: 1.375rem;
+  }
+  .hero-clock {
+    align-self: start;
+    padding-top: 2.5rem;
+  }
+  .hero-portrait {
+    width: 100%;
+  }
+  .hero-word {
+    --size: clamp(6rem, 13.5vw, 13rem);
+    margin-bottom: 0.02em;
+  }
+  .hero-surname {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+}
+@media (min-width: 64rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  }
+  .hero-word {
+    --size: clamp(6.5rem, 17vw, 13rem);
+  }
+}
+
+.hero .skp-blob {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 150;
+  flex: none;
+}
+@media (max-height: 44rem) {
+  .hero .skp-blob {
+    display: none;
+  }
+}
+/* Room to spare beside the portrait: blob and note share a line */
+@container (min-width: 12rem) {
+  .hero .clock-note {
+    flex-direction: row;
+    align-items: end;
+  }
+  .hero .clock-note .skp-blob {
+    display: block;
+    width: 5.5rem;
+  }
+}
+@media (min-width: 48rem) {
+  .hero-role,
+  .hero-clock {
+    container-type: normal;
+  }
+  .hero-role > span {
+    font-size: 1.25rem;
+    line-height: 1.375;
+    letter-spacing: normal;
+  }
+  .hero .clock-note {
+    flex-direction: row;
+    align-items: end;
+  }
+  .hero .clock-note .skp-blob {
+    display: block;
+    width: 8.25rem;
+  }
+  .clock-note .hand {
+    min-height: 0;
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 64rem) {
+  .hero-role > span {
+    font-size: 1.5rem;
+  }
+}
+
+.keyhole-portrait {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.portrait-ring,
+.portrait-ticks {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.portrait-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  /* The gap is what makes the turning visible */
+  stroke-dasharray: 0.92 1.08;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1600ms 200ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+.keyhole-portrait[data-on='true'] .portrait-ring {
+  stroke-dashoffset: 0;
+}
+/* The ticks turn a quarter with the lock, as they do on the gate */
+.portrait-ticks {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition:
+    transform 900ms 900ms cubic-bezier(0.2, 1.4, 0.4, 1),
+    opacity 300ms 900ms;
+}
+.keyhole-portrait[data-on='true'] .portrait-ticks {
+  transform: none;
+  opacity: 1;
+}
+
+.hero-key {
+  position: absolute;
+  /* Phones: hangs beside the neck, clear of the face */
+  left: -6%;
+  bottom: -2%;
+  width: 23%;
+  aspect-ratio: 140 / 400;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(60%, -140%) rotate(-70deg);
+  filter: drop-shadow(5px 12px 9px rgb(0 0 0 / 0.3));
+}
+.hero .hero-key {
+  transition:
+    transform 1100ms 700ms cubic-bezier(0.2, 1.25, 0.4, 1),
+    opacity 200ms 700ms,
+    translate 500ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.hero-key[data-on='true'] {
+  opacity: 1;
+  transform: rotate(var(--tilt, 14deg));
+}
+@media (min-width: 64rem) {
+  .hero-key {
+    --tilt: 24deg;
+    left: -17%;
+    width: 34%;
+  }
+}
+.hero-key svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-tag {
+  position: absolute;
+  left: auto;
+  top: auto;
+  right: -0.75rem;
+  bottom: 0;
+  zoom: 0.5;
+}
+@media (min-width: 64rem) {
+  .hero-tag {
+    top: 62%;
+    right: -1.5rem;
+    bottom: auto;
+    zoom: 0.8;
+  }
+}
+
+/* ---------- Medals ---------- */
+
+/* Clips only at the top, so the medal drops out from under the line */
+.medal {
+  position: relative;
+  aspect-ratio: 200 / 290;
+  clip-path: inset(0 -4rem -4rem -4rem);
+}
+.medal-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  translate: 0 -105%;
+}
+.medal[data-on='true'] .medal-swing {
+  translate: none;
+  transition: translate 1000ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.medal-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.medal-disc {
+  position: absolute;
+  left: 9%;
+  bottom: 0;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  perspective: 700px;
+}
+.medal-faces {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-540deg);
+  transition: transform 900ms cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.medal[data-on='true'] .medal-faces {
+  transform: rotateY(var(--turn));
+}
+.medal-faces > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  backface-visibility: hidden;
+}
+.medal-faces > svg + svg {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Footer ---------- */
+
+.dither {
+  display: block;
+  overflow: hidden;
+  height: clamp(9rem, 20vw, 17rem);
+}
+.dither canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.signature {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.signature svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: var(--ink);
+  cursor: pointer;
+}
+.signature svg > * {
+  transform-box: view-box;
+  transform-origin: 50% 75%;
+}
+
+/* Screenshots stay in the site's greys until pointed at */
+@media (hover: hover) {
+  .project-shot {
+    filter: grayscale(1);
+    transition: filter 400ms ease;
+  }
+  .group:hover .project-shot,
+  .group:focus-within .project-shot {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* `rotate` stacks on top of the entrance, which animates `transform` */
+  .portrait-ticks {
+    animation: dial-turn 48s linear infinite;
+  }
+  .portrait-ring {
+    animation: dial-turn 32s linear infinite reverse;
+  }
+  .medal-swing {
+    animation: medal-sway 4.5s ease-in-out infinite alternate;
+  }
+  article + article .medal-swing {
+    animation-duration: 5.4s;
+    animation-delay: -2s;
+  }
+  .signature svg > * {
+    animation: letter-in 320ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .hero-key > div {
+    height: 100%;
+    animation: key-sway 5s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pixel-letter > span,
+  .script,
+  .portrait-ring,
+  .portrait-ticks,
+  .hero .hero-key,
+  .medal[data-on='true'] .medal-swing,
+  .medal-faces,
+  .btn {
+    transition: none;
+  }
+}
+
+/* Without scripts nothing would ever switch the lettering on */
+@media (scripting: none) {
+  .pixel-letter > span,
+  .hero-key,
+  .portrait-ticks,
+  .skp-ch {
+    opacity: 1;
+    transform: none;
+  }
+  .script {
+    clip-path: none;
+  }
+  .portrait-ring {
+    stroke-dashoffset: 0;
+  }
+  .medal-swing {
+    translate: none;
+  }
+}
+
+@keyframes dial-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes medal-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes letter-in {
+  from {
+    transform: translateY(8%) scale(0.9);
+  }
+}
+@keyframes key-sway {
+  from {
+    transform: translateY(-6px) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(6px) rotate(1.6deg);
+  }
 }

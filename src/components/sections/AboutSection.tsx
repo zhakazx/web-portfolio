@@ -1,71 +1,73 @@
-import { Briefcase, Download, Mail, MapPin } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+} from 'react-icons/fa6'
+import { SectionTitle } from '@/components/Lettering'
+
+const details = [
+  { label: 'Location', value: 'Makassar, Indonesia' },
+  { label: 'Email', value: 'zhakazx@gmail.com' },
+  { label: 'Pronouns', value: 'he/him' },
+]
+
+const socials = [
+  { label: 'GitHub', href: 'https://github.com/zhakazx', icon: FaGithub },
+  { label: 'Twitter', href: 'https://twitter.com/zhakazx', icon: FaXTwitter },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/zhakazx',
+    icon: FaLinkedinIn,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://instagram.com/zhakazx',
+    icon: FaInstagram,
+  },
+]
 
 export default function AboutSection() {
   return (
-    <section id="about" className="pt-8">
-      {/* Avatar + Name */}
-      <div className="flex items-center gap-4 mb-8">
-        <img
-          src="/zhaka.jpg"
-          alt="Zhaka Hidayat Yasir"
-          className="size-16 shrink-0 rounded-md border border-border object-cover"
-        />
-        <div>
-          <h1 className="text-2xl font-bold text-foreground uppercase">
-            Zhaka Hidayat Yasir
-          </h1>
-          <p className="text-muted-foreground">Fullstack Developer</p>
-        </div>
-      </div>
-
-      {/* Location / Email / Pronouns */}
-      <div className="flex flex-wrap gap-x-8 gap-y-2 mb-8">
-        <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Location</p>
-          <p className="flex items-center gap-1.5 text-sm text-foreground">
-            <MapPin className="size-3.5" />
-            Makassar, Indonesia
-          </p>
-        </div>
-        <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Email</p>
-          <p className="flex items-center gap-1.5 text-sm text-foreground">
-            <Mail className="size-3.5" />
-            zhakazx@gmail.com
-          </p>
-        </div>
-        <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Pronouns</p>
-          <p className="text-sm text-foreground">he/him</p>
-        </div>
-      </div>
-
-      {/* Bio */}
-      <p className="text-foreground/80 leading-relaxed mb-8">
+    <section id="about">
+      <SectionTitle>About me</SectionTitle>
+      <p className="mt-10 max-w-[34ch] text-[clamp(1.5rem,3.4vw,2.5rem)] leading-[1.25] font-medium tracking-tight text-pretty">
         I build full-stack web products end-to-end, obsessing over small details
-        that make software feel right to use. Currently working with{' '}
-        <strong>Laravel</strong>, <strong>TypeScript</strong>, <strong>React</strong>,{' '}
-        <strong>Next.js</strong>, and <strong>Tailwind CSS</strong>.
+        that make software feel right to use.
       </p>
-
-      {/* Actions */}
-      <div className="flex flex-wrap items-center gap-3">
-        <a
-          href="/resume.pdf"
-          download
-          className="inline-flex items-center gap-2 px-4 py-2 border-2 shadow-[4px_4px_0_#000] hover:shadow-[2px_2px_0_#000] bg-background text-foreground transition-all"
-        >
-          <Download className="size-4" />
-          <span className="text-sm">Download CV</span>
-        </a>
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-2 px-4 py-2 border-2 border-foreground shadow-[4px_4px_0_#9ca3af] hover:shadow-[2px_2px_0_#9ca3af] bg-foreground text-primary-foreground transition-all"
-        >
-          <Briefcase className="size-4" />
-          <span className="text-sm">View All Projects</span>
-        </Link>
+      <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="max-w-[48ch]">
+            Currently working with <strong>Laravel</strong>,{' '}
+            <strong>TypeScript</strong>, <strong>React</strong>,{' '}
+            <strong>Next.js</strong>, and <strong>Tailwind CSS</strong>.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-quiet"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl className="space-y-3">
+          {details.map((detail) => (
+            <div key={detail.label} className="flex flex-wrap gap-x-3">
+              <dt className="text-muted-foreground lowercase">
+                {detail.label}/
+              </dt>
+              <dd className="font-medium">{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

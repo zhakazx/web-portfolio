@@ -1,79 +1,98 @@
 import {
+  SiBootstrap,
+  SiCloudflare,
   SiCss,
   SiDocker,
   SiGit,
-  SiGoland,
-  SiKubernetes,
-  SiNestjs,
+  SiGo,
+  SiGooglecloud,
   SiHtml5,
   SiJavascript,
-  SiTypescript,
+  SiKubernetes,
   SiLaravel,
   SiMysql,
+  SiNestjs,
   SiNextdotjs,
   SiPostgresql,
   SiPostman,
   SiPython,
   SiReact,
-  SiTailwindcss,
   SiRedis,
-  SiSwagger,
-  SiGooglecloud,
-  SiCloudflare,
-  SiBootstrap,
   SiSvelte,
+  SiSwagger,
+  SiTailwindcss,
+  SiTypescript,
 } from 'react-icons/si'
-import { AnimatedSection, StaggerContainer, StaggerItem } from '@/components/animations'
+import { SectionTitle } from '@/components/Lettering'
 
-const skills = [
-  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-  { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-  { name: 'Python', icon: SiPython, color: '#3776AB' },
-  { name: 'Golang', icon: SiGoland, color: '#00ADD8' },
-  { name: 'React', icon: SiReact, color: '#61DAFB' },
-  { name: 'Next.js', icon: SiNextdotjs, color: '#000000' },
-  { name: 'Svelte', icon: SiSvelte, color: '#FF3E00' },
-  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
-  { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
-  { name: 'Laravel', icon: SiLaravel, color: '#FF2D20' },
-  { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
-  { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
-  { name: 'Redis', icon: SiRedis, color: '#DC382D' },
-  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
-  { name: 'Kubernetes', icon: SiKubernetes, color: '#326CE5' },
-  { name: 'Git', icon: SiGit, color: '#F05032' },
-  { name: 'GCP', icon: SiGooglecloud, color: '#4285F4' },
-  { name: 'Cloudflare', icon: SiCloudflare, color: '#F48120' },
-  { name: 'HTML', icon: SiHtml5, color: '#E34F26' },
-  { name: 'CSS', icon: SiCss, color: '#1572B6' },
-  { name: 'Bootstrap', icon: SiBootstrap, color: '#7952B3' },
-  { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
-  { name: 'Swagger', icon: SiSwagger, color: '#85EA2D' },
+const groups = [
+  {
+    name: 'Languages',
+    skills: [
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'JavaScript', icon: SiJavascript },
+      { name: 'Python', icon: SiPython },
+      { name: 'Golang', icon: SiGo },
+    ],
+  },
+  {
+    name: 'Frontend',
+    skills: [
+      { name: 'React', icon: SiReact },
+      { name: 'Next.js', icon: SiNextdotjs },
+      { name: 'Svelte', icon: SiSvelte },
+      { name: 'Tailwind CSS', icon: SiTailwindcss },
+      { name: 'Bootstrap', icon: SiBootstrap },
+      { name: 'HTML', icon: SiHtml5 },
+      { name: 'CSS', icon: SiCss },
+    ],
+  },
+  {
+    name: 'Backend and data',
+    skills: [
+      { name: 'Laravel', icon: SiLaravel },
+      { name: 'NestJS', icon: SiNestjs },
+      { name: 'PostgreSQL', icon: SiPostgresql },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'Redis', icon: SiRedis },
+    ],
+  },
+  {
+    name: 'Infrastructure and tools',
+    skills: [
+      { name: 'Docker', icon: SiDocker },
+      { name: 'Kubernetes', icon: SiKubernetes },
+      { name: 'GCP', icon: SiGooglecloud },
+      { name: 'Cloudflare', icon: SiCloudflare },
+      { name: 'Git', icon: SiGit },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Swagger', icon: SiSwagger },
+    ],
+  },
 ]
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-2">
-      <AnimatedSection>
-        <div className="mb-8">
-          <h2 className="text-xs tracking-wider text-muted-foreground uppercase">
-            Tech Stack
-          </h2>
-        </div>
-      </AnimatedSection>
-
-      <StaggerContainer className="flex flex-wrap gap-4" staggerDelay={0.03} delayChildren={0.1}>
-        {skills.map((skill) => (
-          <StaggerItem key={skill.name}>
-            <div
-              className="group relative flex items-center justify-center size-10 rounded-full transition-transform hover:scale-110"
-              title={skill.name}
-            >
-              <skill.icon className="size-8" style={{ color: skill.color }} />
-            </div>
-          </StaggerItem>
+    <section id="skills">
+      <SectionTitle>Skills</SectionTitle>
+      <div className="mt-12 space-y-12">
+        {groups.map((group) => (
+          <div
+            key={group.name}
+            className="grid gap-4 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
+          >
+            <h3 className="md:pt-2.5">{group.name}</h3>
+            <ul className="flex flex-wrap gap-2.5">
+              {group.skills.map((skill) => (
+                <li key={skill.name} className="pill">
+                  <skill.icon className="size-5" aria-hidden="true" />
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </StaggerContainer>
+      </div>
     </section>
   )
 }
