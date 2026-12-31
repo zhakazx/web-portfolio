@@ -32,9 +32,17 @@ interface MedalProps {
   emblem: 'first' | 'fleur'
   label: string
   lightRef: Ref<SVGFEPointLightElement>
+  /** Holds the medal back while the gate is still shut. */
+  on?: boolean
 }
 
-export default function Medal({ metal, emblem, label, lightRef }: MedalProps) {
+export default function Medal({
+  metal,
+  emblem,
+  label,
+  lightRef,
+  on = true,
+}: MedalProps) {
   const [ref, seen] = useInView<HTMLDivElement>()
   const [turns, setTurns] = useState(0)
   const id = `medal${useId().replace(/[^a-zA-Z0-9]/g, '')}`
@@ -61,7 +69,7 @@ export default function Medal({ metal, emblem, label, lightRef }: MedalProps) {
   )
 
   return (
-    <div ref={ref} className="medal" data-on={seen}>
+    <div ref={ref} className="medal" data-on={on && seen}>
       <div className="medal-swing">
         <svg className="medal-ribbon" viewBox="0 0 200 290" aria-hidden="true">
           <defs>

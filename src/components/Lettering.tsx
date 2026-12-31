@@ -55,11 +55,17 @@ export function MixedWord({ word, on }: { word: string; on: boolean }) {
   )
 }
 
-export function SectionTitle({ children }: { children: string }) {
+export function SectionTitle({
+  children,
+  as: Heading = 'h2',
+}: {
+  children: string
+  as?: 'h1' | 'h2'
+}) {
   const [ref, seen] = useInView<HTMLHeadingElement>()
   return (
-    <h2 ref={ref} className="mixed-title">
+    <Heading ref={ref} className="mixed-title">
       <MixedWord word={children} on={seen} />
-    </h2>
+    </Heading>
   )
 }

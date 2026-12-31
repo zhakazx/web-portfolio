@@ -1,10 +1,5 @@
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from 'react-icons/fa6'
 import { SectionTitle } from '@/components/Lettering'
+import { socials } from '@/data/profile'
 
 const details = [
   { label: 'Location', value: 'Makassar, Indonesia' },
@@ -12,63 +7,53 @@ const details = [
   { label: 'Pronouns', value: 'he/him' },
 ]
 
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/zhakazx', icon: FaGithub },
-  { label: 'Twitter', href: 'https://twitter.com/zhakazx', icon: FaXTwitter },
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/zhakazx',
-    icon: FaLinkedinIn,
-  },
-  {
-    label: 'Instagram',
-    href: 'https://instagram.com/zhakazx',
-    icon: FaInstagram,
-  },
-]
-
 export default function AboutSection() {
   return (
-    <section id="about">
-      <SectionTitle>About me</SectionTitle>
-      <p className="mt-10 max-w-[34ch] text-[clamp(1.5rem,3.4vw,2.5rem)] leading-[1.25] font-medium tracking-tight text-pretty">
-        I build full-stack web products end-to-end, obsessing over small details
-        that make software feel right to use.
-      </p>
-      <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
+    <>
+      <section className="tile flex flex-col justify-between gap-10 lg:col-span-8">
+        <SectionTitle as="h1">About me</SectionTitle>
         <div>
-          <p className="max-w-[48ch]">
+          <p className="max-w-[34ch] text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.25] font-medium tracking-tight text-pretty">
+            I build full-stack web products end-to-end, obsessing over small
+            details that make software feel right to use.
+          </p>
+          <p className="mt-4 max-w-[52ch]">
             Currently working with <strong>Laravel</strong>,{' '}
             <strong>TypeScript</strong>, <strong>React</strong>,{' '}
             <strong>Next.js</strong>, and <strong>Tailwind CSS</strong>.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-quiet"
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
+      </section>
+      <section
+        aria-label="Details"
+        className="tile flex flex-col justify-between gap-8 lg:col-span-4"
+      >
         <dl className="space-y-3">
           {details.map((detail) => (
-            <div key={detail.label} className="flex flex-wrap gap-x-3">
-              <dt className="text-muted-foreground lowercase">
+            <div key={detail.label}>
+              <dt className="text-sm text-muted-foreground lowercase">
                 {detail.label}/
               </dt>
               <dd className="font-medium">{detail.value}</dd>
             </div>
           ))}
         </dl>
-      </div>
-    </section>
+        <ul className="flex gap-2">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="btn btn-quiet size-12 p-0"
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   )
 }

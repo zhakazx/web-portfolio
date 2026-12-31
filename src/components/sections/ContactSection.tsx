@@ -82,7 +82,7 @@ function ContactForm() {
           name="message"
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          rows={5}
+          rows={4}
           required
           className={`${fieldClass} resize-none`}
         />
@@ -97,21 +97,18 @@ function ContactForm() {
 
 export default function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20"
-    >
-      <div>
-        <SectionTitle>Contact</SectionTitle>
-        <p className="mt-10 text-3xl font-medium tracking-tight">
+    <>
+      <section className="tile lg:col-span-6">
+        <SectionTitle as="h1">Contact</SectionTitle>
+        <p className="mt-8 text-2xl font-medium tracking-tight">
           Let’s work together
         </p>
-        <p className="mt-3 max-w-[45ch]">
+        <p className="mt-2 max-w-[45ch]">
           Choose your preferred method to connect and let's discuss your
           project.
         </p>
 
-        <ul className="mt-8 divide-y divide-border border-y">
+        <ul className="mt-6 divide-y divide-border border-y">
           {contactMethods.map(({ icon: Icon, ...method }) => {
             const isExternal = method.href.startsWith('http')
 
@@ -121,14 +118,14 @@ export default function ContactSection() {
                   href={method.href}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-4 py-4"
+                  className="group flex items-center gap-4 py-3"
                 >
                   <Icon className="size-5 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 flex-1 leading-snug">
                     <span className="block font-medium underline-offset-4 group-hover:underline">
                       {method.label}
                     </span>
-                    <span className="text-base text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {method.description}
                     </span>
                   </span>
@@ -145,15 +142,17 @@ export default function ContactSection() {
         <p className="mt-6 text-muted-foreground">
           Replies within 24 hours. Open to remote, freelance & full-time.
         </p>
-      </div>
+      </section>
 
-      <div className="noir self-start rounded-[2rem] p-6 sm:p-10">
-        <h3 className="text-3xl tracking-tight">Write me a letter</h3>
-        <p className="mt-3 max-w-[34ch] text-muted-foreground">
+      <section className="tile tile-noir noir lg:col-span-6">
+        <h2 className="text-2xl font-medium tracking-tight">
+          Write me a letter
+        </h2>
+        <p className="mt-2 max-w-[34ch] text-muted-foreground">
           Fill out the form and I'll get back to you within 24 hours.
         </p>
         <ContactForm />
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

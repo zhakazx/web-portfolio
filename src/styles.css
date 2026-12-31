@@ -29,6 +29,7 @@
   --ink-soft: #a8a59f;
   --soft: #1f1f21;
   --line: #3a3a3c;
+  --tile: #0e0e0f;
   --skp-glint: #8b9199;
   color-scheme: dark;
 }
@@ -39,6 +40,7 @@
   --ink-soft: #5b5954;
   --soft: #e0dcd3;
   --line: #c9c5bb;
+  --tile: #e6e2d9;
   --skp-glint: #8b9199;
   color-scheme: light;
 }
@@ -57,10 +59,6 @@
 }
 
 @layer base {
-  section {
-    scroll-margin-top: 4rem;
-  }
-
   * {
     @apply border-border;
   }
@@ -73,12 +71,11 @@
 
   body {
     @apply font-sans antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   h3 {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.01em;
@@ -121,9 +118,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.25rem 1.125rem;
-  border: 2px solid var(--ink);
+  min-height: 2rem;
+  padding: 0.125rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  font-size: 0.875rem;
   border-radius: 999px;
   font-weight: 500;
 }
@@ -168,7 +166,7 @@
 
 .mixed-title,
 .hero-word {
-  --size: clamp(min(4.25rem, 20vw), 11vw, 7.5rem);
+  --size: clamp(2.75rem, 6vw, 4rem);
   --cell: calc(var(--size) * 0.13);
   display: block;
   font-size: var(--size);
@@ -212,184 +210,232 @@
   clip-path: inset(-40% -10% -50% 0);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Board of tiles ---------- */
 
+.board {
+  display: grid;
+  gap: 0.75rem;
+}
+.tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--tile);
+  scroll-margin-top: 1rem;
+}
+/* The link in a tile's title is the hit area of the whole tile */
+.tile-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.tile-link:focus-visible {
+  outline: none;
+}
+.tile:has(.tile-link:focus-visible) {
+  outline: 2px solid #8b9199;
+  outline-offset: 3px;
+}
+.tile-title {
+  --size: 2.625rem;
+}
+@media (min-width: 40rem) {
+  .board {
+    gap: 1rem;
+  }
+  .tile {
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .board {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.keyhole-mark {
+  stroke-width: 1.5;
+  transition: rotate 500ms var(--pop);
+}
+.group:hover .keyhole-mark,
+.group:has(.tile-link:focus-visible) .keyhole-mark {
+  rotate: 90deg;
+}
+
+/* Bleeds off the tile's corner */
+.project-peek {
+  position: relative;
+  min-height: 11rem;
+  margin: 0 -1.5rem -1.5rem 0;
+  overflow: hidden;
+  border-top-left-radius: 1rem;
+  background: var(--soft);
+}
+.project-peek img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  filter: grayscale(1) brightness(0.88);
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    filter 400ms ease;
+}
+.project-peek img[data-shown='true'] {
+  opacity: 1;
+}
+.group:hover .project-peek img {
+  filter: none;
+}
+
+.contact-lock {
+  position: absolute;
+  right: clamp(0.5rem, 5%, 2.5rem);
+  bottom: 1.25rem;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.contact-lock > svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: rotate 500ms var(--pop);
+}
+.contact-lock circle {
+  fill: none;
+}
+.contact-key {
+  position: absolute;
+  left: 50%;
+  bottom: 68%;
+  width: 2.75rem;
+  aspect-ratio: 140 / 400;
+  margin-left: -1.375rem;
+  filter: drop-shadow(4px 8px 7px rgb(0 0 0 / 0.5));
+  transition: translate 500ms cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.contact-key svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.contact-tile:hover .contact-key,
+.contact-tile:has(.tile-link:focus-visible) .contact-key {
+  translate: 0 1.25rem;
+}
+.contact-tile:hover .contact-lock > svg,
+.contact-tile:has(.tile-link:focus-visible) .contact-lock > svg {
+  rotate: 90deg;
+  transition-delay: 320ms;
+}
+
+/* ---------- Clock ---------- */
+
+.clock-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.clock-note .skp-blob {
+  width: 100%;
+  max-width: 8.5rem;
+  height: auto;
+  aspect-ratio: 220 / 150;
+}
+.clock-note .hand {
+  min-height: 2em;
+  font-size: clamp(1.125rem, 5vw, 1.5rem);
+  rotate: -4deg;
+}
+
+/* ---------- Profile ---------- */
+
+.hero {
+  container-type: inline-size;
+}
 .hero .skp-par {
   transition: translate 500ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
-
-/* Phones: the name is set to the full width, then the portrait sits beside the
-   role and clock, so the whole piece fits one screen. */
 .hero-grid {
   display: grid;
-  flex-grow: 1;
+  height: 100%;
   grid-template:
     'name name' auto
-    'role portrait' auto
-    'clock portrait' auto
+    'role portrait' 1fr
     'cta cta' auto / minmax(0, 1fr) auto;
-  align-content: space-between;
-  gap: 1rem 0.75rem;
-  padding-block: 1.25rem 1.75rem;
+  gap: 0.75rem;
 }
-/* Both lines of the name are sized to end on the same right edge */
+/* Both lines of the name end on the same right edge */
 .hero-name {
   grid-area: name;
-  container-type: inline-size;
 }
 .hero-role {
   grid-area: role;
-  container-type: inline-size;
-  padding-top: 0.5rem;
-}
-.hero-role > span {
-  display: block;
-  font-size: clamp(1.125rem, 16.5cqi, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  max-width: 18ch;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 .hero-cta {
   grid-area: cta;
 }
 .hero-cta .btn {
-  flex: 1 1 auto;
-  padding-inline: 0.5rem;
-}
-.hero-clock {
-  grid-area: clock;
-  container-type: inline-size;
-  align-self: end;
-}
-.clock-note {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.clock-note .hand {
-  min-height: 2em;
-  font-size: clamp(1.375rem, 19cqi, 1.75rem);
-  rotate: -4deg;
+  flex: 1 1 0;
+  padding-inline: 0.25rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
 }
 .hero-portrait {
   grid-area: portrait;
   position: relative;
-  align-self: center;
-  justify-self: end;
-  /* Short screens shrink the portrait rather than push the buttons off */
-  width: min(53vw, max(10rem, calc((100svh - 16rem - 52vw) * 0.72)));
+  width: 47cqi;
+  margin-right: 0.5rem;
 }
 .hero-word {
-  --size: 43cqi;
-  margin-bottom: -0.1em;
+  --size: 37cqi;
 }
 .hero-surname {
   display: block;
-  font-size: 17.3cqi;
+  font-size: 15cqi;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
-
-@media (min-width: 48rem) {
+@container (min-width: 34rem) {
   .hero-grid {
     grid-template:
       'name portrait' auto
-      'role portrait' auto
-      'cta portrait' auto
-      'clock portrait' auto / minmax(0, 1fr) minmax(0, 20rem);
-    align-content: center;
-    gap: 0 2.5rem;
-    padding-block: 2.5rem;
+      'role portrait' 1fr
+      'cta cta' auto / minmax(0, 1fr) auto;
   }
-  .hero-name {
-    container-type: normal;
-    align-self: end;
+  .hero-word {
+    --size: 22cqi;
+  }
+  .hero-surname {
+    font-size: 8.7cqi;
   }
   .hero-role {
-    padding-top: 1.25rem;
-  }
-  .hero-cta {
-    padding-top: 2rem;
+    padding-top: 0.5rem;
+    font-size: 1.375rem;
   }
   .hero-cta .btn {
     flex: none;
     padding-inline: 1.375rem;
-  }
-  .hero-clock {
-    align-self: start;
-    padding-top: 2.5rem;
+    font-size: 1rem;
   }
   .hero-portrait {
-    width: 100%;
-  }
-  .hero-word {
-    --size: clamp(6rem, 13.5vw, 13rem);
-    margin-bottom: 0.02em;
-  }
-  .hero-surname {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-  }
-}
-@media (min-width: 64rem) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
-  }
-  .hero-word {
-    --size: clamp(6.5rem, 17vw, 13rem);
-  }
-}
-
-.hero .skp-blob {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 220 / 150;
-  flex: none;
-}
-@media (max-height: 44rem) {
-  .hero .skp-blob {
-    display: none;
-  }
-}
-/* Room to spare beside the portrait: blob and note share a line */
-@container (min-width: 12rem) {
-  .hero .clock-note {
-    flex-direction: row;
-    align-items: end;
-  }
-  .hero .clock-note .skp-blob {
-    display: block;
-    width: 5.5rem;
-  }
-}
-@media (min-width: 48rem) {
-  .hero-role,
-  .hero-clock {
-    container-type: normal;
-  }
-  .hero-role > span {
-    font-size: 1.25rem;
-    line-height: 1.375;
-    letter-spacing: normal;
-  }
-  .hero .clock-note {
-    flex-direction: row;
-    align-items: end;
-  }
-  .hero .clock-note .skp-blob {
-    display: block;
-    width: 8.25rem;
-  }
-  .clock-note .hand {
-    min-height: 0;
-    padding-bottom: 0.5rem;
-    font-size: 1.5rem;
-    white-space: nowrap;
-  }
-}
-@media (min-width: 64rem) {
-  .hero-role > span {
-    font-size: 1.5rem;
+    width: 40cqi;
+    margin: 1rem 0.75rem 0 0;
   }
 }
 
@@ -435,10 +481,9 @@
 
 .hero-key {
   position: absolute;
-  /* Phones: hangs beside the neck, clear of the face */
-  left: -6%;
-  bottom: -2%;
-  width: 23%;
+  left: -10%;
+  bottom: -4%;
+  width: 28%;
   aspect-ratio: 140 / 400;
   pointer-events: none;
   opacity: 0;
@@ -455,13 +500,6 @@
   opacity: 1;
   transform: rotate(var(--tilt, 14deg));
 }
-@media (min-width: 64rem) {
-  .hero-key {
-    --tilt: 24deg;
-    left: -17%;
-    width: 34%;
-  }
-}
 .hero-key svg {
   width: 100%;
   height: 100%;
@@ -476,12 +514,9 @@
   bottom: 0;
   zoom: 0.5;
 }
-@media (min-width: 64rem) {
+@container (min-width: 34rem) {
   .hero-tag {
-    top: 62%;
-    right: -1.5rem;
-    bottom: auto;
-    zoom: 0.8;
+    zoom: 0.65;
   }
 }
 
@@ -547,7 +582,7 @@
 .dither {
   display: block;
   overflow: hidden;
-  height: clamp(9rem, 20vw, 17rem);
+  height: clamp(5rem, 9vw, 8rem);
 }
 .dither canvas {
   display: block;
@@ -593,7 +628,7 @@
   .medal-swing {
     animation: medal-sway 4.5s ease-in-out infinite alternate;
   }
-  article + article .medal-swing {
+  * + * > .medal .medal-swing {
     animation-duration: 5.4s;
     animation-delay: -2s;
   }
@@ -617,6 +652,10 @@
   .hero .hero-key,
   .medal[data-on='true'] .medal-swing,
   .medal-faces,
+  .keyhole-mark,
+  .contact-key,
+  .contact-lock > svg,
+  .project-peek img,
   .btn {
     transition: none;
   }

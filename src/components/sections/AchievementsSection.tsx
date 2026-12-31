@@ -66,13 +66,17 @@ export default function AchievementsSection() {
   }
 
   return (
-    <section id="achievements" onPointerMove={handleMove}>
+    <section
+      id="achievements"
+      onPointerMove={handleMove}
+      className="tile tile-noir noir lg:col-span-12"
+    >
       <SectionTitle>Achievements</SectionTitle>
-      <div className="mt-14 space-y-20 lg:space-y-24">
+      <div className="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-2">
         {achievements.map((achievement, i) => (
           <article
             key={achievement.id}
-            className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-5 gap-y-8 border-t-2 border-foreground sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[13rem_minmax(0,4fr)_minmax(0,5fr)] lg:gap-x-12"
+            className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-5 border-t border-border sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-6"
           >
             <div>
               <Medal
@@ -84,23 +88,19 @@ export default function AchievementsSection() {
                 }}
               />
               {i === 0 && (
-                <p className="hand mt-4 -rotate-4 text-center text-2xl">
+                <p className="hand mt-4 -rotate-4 text-center text-xl">
                   flip me over
                 </p>
               )}
             </div>
-            <h3 className="pt-6 text-[clamp(1.375rem,6vw,2.25rem)] leading-[1.1] tracking-tight lg:pt-8 lg:text-4xl">
-              {achievement.title}
-            </h3>
-            <div className="col-span-2 lg:col-span-1 lg:pt-8">
-              <p className="text-lg leading-snug">{achievement.description}</p>
-              <dl className="mt-6 space-y-5">
+            <div className="pt-5">
+              <h3>{achievement.title}</h3>
+              <p className="mt-2 text-[0.9375rem]">{achievement.description}</p>
+              <dl className="mt-4 space-y-3 text-[0.9375rem] leading-normal">
                 {achievement.items.map((item) => (
                   <div key={item.label}>
                     <dt className="font-medium">{item.label}</dt>
-                    <dd className="mt-0.5 text-muted-foreground">
-                      {item.text}
-                    </dd>
+                    <dd className="text-muted-foreground">{item.text}</dd>
                   </div>
                 ))}
               </dl>

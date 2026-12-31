@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import HeroSection from '@/components/sections/HeroSection'
-import AboutSection from '@/components/sections/AboutSection'
-import GitHubSection from '@/components/sections/GitHubSection'
-import SkillsSection from '@/components/sections/SkillsSection'
-import AchievementsSection from '@/components/sections/AchievementsSection'
-// import ProjectsSection from '@/components/sections/ProjectsSection'
-import ContactSection from '@/components/sections/ContactSection'
+import Board from '@/components/home/Board'
+import SiteHeader from '@/components/SiteHeader'
 import Footer from '@/components/Footer'
 import Gate from '@/components/skeleton-key/Gate'
 import { isUnlocked, lock, unlock } from '@/lib/gate'
@@ -66,33 +61,10 @@ function App() {
           }}
         />
       )}
-      <div key={visit} ref={pageRef}>
-        <HeroSection on={gate !== 'shut'} />
-        <main>
-          <div className="noir">
-            <div className="wrap space-y-24 py-24 lg:space-y-32 lg:py-32">
-              <AboutSection />
-              <GitHubSection />
-            </div>
-          </div>
-          <div className="ivory">
-            <div className="wrap py-24 lg:py-32">
-              <SkillsSection />
-            </div>
-          </div>
-          <div className="noir">
-            <div className="wrap py-24 lg:py-32">
-              <AchievementsSection />
-              {/* <ProjectsSection /> */}
-            </div>
-          </div>
-          <div className="ivory">
-            <div className="wrap py-24 lg:py-32">
-              <ContactSection />
-            </div>
-          </div>
-        </main>
-        <Footer above="ivory" onLock={lockAgain} />
+      <div key={visit} ref={pageRef} className="ivory">
+        <SiteHeader />
+        <Board on={gate !== 'shut'} />
+        <Footer onLock={lockAgain} />
       </div>
     </>
   )

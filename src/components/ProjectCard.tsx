@@ -6,8 +6,8 @@ export default function ProjectCard({ project }: { project: Project }) {
   const [hasError, setHasError] = useState(false)
 
   return (
-    <article className="group flex flex-col">
-      <div className="aspect-video overflow-hidden rounded-2xl bg-muted">
+    <article id={project.id} className="group flex scroll-mt-6 flex-col">
+      <div className="aspect-[2/1] overflow-hidden rounded-[1.25rem] bg-muted">
         {!hasError && (
           <img
             src={project.image}
@@ -19,16 +19,18 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="flex grow flex-col pt-5">
-        <h2 className="text-2xl font-medium tracking-tight">{project.title}</h2>
-        <p className="mt-3 leading-normal">{project.description}</p>
-        <p className="mt-3 mb-4 text-base text-muted-foreground">
+      <div className="flex grow flex-col pt-4">
+        <h2 className="text-xl font-medium tracking-tight">{project.title}</h2>
+        <p className="mt-2 text-[0.9375rem] leading-normal">
+          {project.description}
+        </p>
+        <p className="mt-2 mb-2 text-sm text-muted-foreground">
           {project.technologies.join(', ')}
         </p>
 
         <div className="mt-auto flex min-h-11 flex-wrap items-center gap-x-6 ">
           {project.isPrivate ? (
-            <p className="flex items-center gap-2 text-base text-muted-foreground">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <svg
                 viewBox="0 0 24 32"
                 className="h-5 shrink-0"

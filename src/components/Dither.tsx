@@ -19,11 +19,10 @@ const BAYER = Array.from({ length: 64 }, (_, i) => {
 })
 
 /**
- * Ordered dither between the section above and the dark footer. After an ivory
- * section it dissolves downwards; after a dark one it is a band of drifting
- * light. Dots gather around the pointer.
+ * Ordered dither that dissolves the ivory page into the dark footer. Dots
+ * gather around the pointer.
  */
-export default function Dither({ above }: { above: 'ivory' | 'noir' }) {
+export default function Dither() {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -48,7 +47,7 @@ export default function Dither({ above }: { above: 'ivory' | 'noir' }) {
       for (let y = 0; y < rows; y++) {
         const depth = y / (rows - 1)
         const middle = 4 * depth * (1 - depth)
-        const base = above === 'ivory' ? 1.04 - 1.12 * depth : 0.3 * middle
+        const base = 1.04 - 1.12 * depth
         for (let x = 0; x < cols; x++) {
           const wave =
             Math.sin(x * 0.055 + time * 0.5) +
@@ -118,7 +117,7 @@ export default function Dither({ above }: { above: 'ivory' | 'noir' }) {
       box.removeEventListener('pointermove', move)
       box.removeEventListener('pointerleave', leave)
     }
-  }, [above])
+  }, [])
 
   return (
     <div ref={boxRef} className="dither" aria-hidden="true">

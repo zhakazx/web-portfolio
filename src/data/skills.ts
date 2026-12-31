@@ -1,0 +1,71 @@
+import {
+  SiBootstrap,
+  SiCloudflare,
+  SiCss,
+  SiDocker,
+  SiGit,
+  SiGo,
+  SiGooglecloud,
+  SiHtml5,
+  SiJavascript,
+  SiKubernetes,
+  SiLaravel,
+  SiMysql,
+  SiNestjs,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiSvelte,
+  SiSwagger,
+  SiTailwindcss,
+  SiTypescript,
+} from 'react-icons/si'
+
+export const skillGroups = [
+  {
+    name: 'Languages',
+    skills: [
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'JavaScript', icon: SiJavascript },
+      { name: 'Python', icon: SiPython },
+      { name: 'Golang', icon: SiGo },
+    ],
+  },
+  {
+    name: 'Frontend',
+    skills: [
+      { name: 'React', icon: SiReact },
+      { name: 'Next.js', icon: SiNextdotjs },
+      { name: 'Svelte', icon: SiSvelte },
+      { name: 'Tailwind CSS', icon: SiTailwindcss },
+      { name: 'Bootstrap', icon: SiBootstrap },
+      { name: 'HTML', icon: SiHtml5 },
+      { name: 'CSS', icon: SiCss },
+    ],
+  },
+  {
+    name: 'Backend and data',
+    skills: [
+      { name: 'Laravel', icon: SiLaravel },
+      { name: 'NestJS', icon: SiNestjs },
+      { name: 'PostgreSQL', icon: SiPostgresql },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'Redis', icon: SiRedis },
+    ],
+  },
+  {
+    name: 'Infrastructure and tools',
+    skills: [
+      { name: 'Docker', icon: SiDocker },
+      { name: 'Kubernetes', icon: SiKubernetes },
+      { name: 'GCP', icon: SiGooglecloud },
+      { name: 'Cloudflare', icon: SiCloudflare },
+      { name: 'Git', icon: SiGit },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Swagger', icon: SiSwagger },
+    ],
+  },
+]
