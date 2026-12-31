@@ -12,7 +12,7 @@ export default function ContactTile() {
           together
         </Link>
       </h2>
-      <p className="mt-3 max-w-[24ch] text-[0.9375rem] leading-snug text-muted-foreground sm:max-w-none">
+      <p className="mt-3 max-w-[9.5rem] text-[0.9375rem] leading-snug text-muted-foreground sm:max-w-none">
         Open to remote, freelance & full-time.
       </p>
       <div className="contact-lock" aria-hidden="true">

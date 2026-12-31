@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import type { LinkProps } from '@tanstack/react-router'
 import KeyholeMark from '@/components/KeyholeMark'
@@ -8,10 +9,12 @@ interface TileHeadProps {
   to: LinkProps['to']
   hash?: string
   on: boolean
+  /** Text shown with an arrow in the corner, instead of the keyhole. */
+  cta?: string
 }
 
 /** Title of a tile. Its link covers the whole tile, which must be a `.tile`. */
-export default function TileHead({ title, to, hash, on }: TileHeadProps) {
+export default function TileHead({ title, to, hash, on, cta }: TileHeadProps) {
   const [ref, seen] = useInView<HTMLHeadingElement>()
 
   return (
@@ -21,7 +24,17 @@ export default function TileHead({ title, to, hash, on }: TileHeadProps) {
           <MixedWord word={title} on={on && seen} />
         </Link>
       </h2>
-      <KeyholeMark />
+      {cta ? (
+        <span
+          className="mono inline-flex h-9 shrink-0 items-center gap-1.5"
+          aria-hidden="true"
+        >
+          {cta}
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      ) : (
+        <KeyholeMark />
+      )}
     </div>
   )
 }

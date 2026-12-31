@@ -1,6 +1,26 @@
 {
   "featured": [
     {
+      "id": "lungsin",
+      "title": "Lungsin",
+      "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
+      "image": "/lungsin.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
+    },
+    {
+      "id": "ruang-sangrai",
+      "title": "Ruang Sangrai",
+      "description": "Concept landing page for a small coffee roastery in Bandung, with a live opening-hours badge, a full menu, and a slider that shows how roast level changes the taste.",
+      "image": "/ruang-sangrai.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
+    },
+    {
       "id": "biodika",
       "title": "Biodika",
       "description": "Integrated CRM system for managing patient records, appointments, and billing in biodika clinic. Sync with BPJS and SATUSEHAT.",
@@ -19,6 +39,18 @@
       "isPrivate": false,
       "liveUrl": "https://pmb.ikbkjp.ac.id/home",
       "codeUrl": null
+    }
+  ],
+  "all": [
+    {
+      "id": "lungsin",
+      "title": "Lungsin",
+      "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
+      "image": "/lungsin.jpg",
+      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
+      "isPrivate": false,
+      "liveUrl": null,
+      "codeUrl": null
     },
     {
       "id": "ruang-sangrai",
@@ -30,18 +62,6 @@
       "liveUrl": null,
       "codeUrl": null
     },
-    {
-      "id": "lungsin",
-      "title": "Lungsin",
-      "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
-      "image": "/lungsin.jpg",
-      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
-      "isPrivate": false,
-      "liveUrl": null,
-      "codeUrl": null
-    }
-  ],
-  "all": [
     {
       "id": "biodika",
       "title": "Biodika Clinic",
@@ -60,26 +80,6 @@
       "technologies": ["Laravel", "Livewire", "Bootstrap", "MySQL"],
       "isPrivate": false,
       "liveUrl": "https://pmb.ikbkjp.ac.id/home",
-      "codeUrl": null
-    },
-    {
-      "id": "ruang-sangrai",
-      "title": "Ruang Sangrai",
-      "description": "Concept landing page for a small coffee roastery in Bandung, with a live opening-hours badge, a full menu, and a slider that shows how roast level changes the taste.",
-      "image": "/ruang-sangrai.jpg",
-      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
-      "isPrivate": false,
-      "liveUrl": null,
-      "codeUrl": null
-    },
-    {
-      "id": "lungsin",
-      "title": "Lungsin",
-      "description": "Concept storefront for a clothing brand in linen, cotton, and wool, with collection filters, shopping by color, and a working cart.",
-      "image": "/lungsin.jpg",
-      "technologies": ["HTML", "CSS", "JavaScript", "GSAP", "Lenis"],
-      "isPrivate": false,
-      "liveUrl": null,
       "codeUrl": null
     }
   ]
