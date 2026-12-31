@@ -4,6 +4,7 @@ import AchievementsSection from '@/components/sections/AchievementsSection'
 import SkillsSection from '@/components/sections/SkillsSection'
 import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
+import { seo } from '@/lib/seo'
 
 function AboutPage() {
   return (
@@ -20,6 +21,12 @@ function AboutPage() {
 }
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [{ title: 'About - Zhaka Hidayat Yasir' }] }),
+  head: () =>
+    seo({
+      path: '/about',
+      title: 'About - Zhaka Hidayat Yasir',
+      description:
+        'About Zhaka Hidayat Yasir, a fullstack developer in Makassar, Indonesia: background, skills, and competition medals.',
+    }),
   component: AboutPage,
 })

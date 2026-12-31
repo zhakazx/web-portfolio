@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react'
 
 import appCss from '../styles.css?url'
 import { gateScript } from '@/lib/gate'
+import { personSchema } from '@/lib/seo'
 
 const TanStackDevtools = import.meta.env.DEV
   ? lazy(() =>
@@ -30,21 +31,14 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      {
-        title: 'Zhaka Hidayat Yasir - Fullstack Developer',
-      },
-      {
-        name: 'description',
-        content:
-          'Personal portfolio of Zhaka Hidayat Yasir, a passionate Fullstack Developer with 2+ years of experience building web applications and dashboards.',
-      },
-      {
-        name: 'keywords',
-        content:
-          'Zhaka Hidayat Yasir, Fullstack Developer, React, Next.js, Python, Golang, Web Development, Portfolio',
-      },
+      { name: 'theme-color', content: '#0e0e0f' },
+      { 'script:ld+json': personSchema },
     ],
     links: [
+      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/manifest.json' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',

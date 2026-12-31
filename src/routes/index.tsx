@@ -5,6 +5,7 @@ import SiteHeader from '@/components/SiteHeader'
 import Footer from '@/components/Footer'
 import Gate from '@/components/skeleton-key/Gate'
 import { isUnlocked, lock, unlock } from '@/lib/gate'
+import { seo } from '@/lib/seo'
 
 function App() {
   // The server can't know about earlier visits, so the first render is always
@@ -70,4 +71,13 @@ function App() {
   )
 }
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({
+  head: () =>
+    seo({
+      path: '/',
+      title: 'Zhaka Hidayat Yasir - Fullstack Developer',
+      description:
+        'Portfolio of Zhaka Hidayat Yasir, a fullstack developer in Makassar, Indonesia, building web applications and dashboards with React, Next.js, Laravel, and Go.',
+    }),
+  component: App,
+})

@@ -5,9 +5,16 @@ import { SectionTitle } from '@/components/Lettering'
 import ProjectCard from '@/components/ProjectCard'
 import SiteHeader from '@/components/SiteHeader'
 import projectsData from '@/data/projects.json'
+import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/projects')({
-  head: () => ({ meta: [{ title: 'Projects - Zhaka Hidayat Yasir' }] }),
+  head: () =>
+    seo({
+      path: '/projects',
+      title: 'Projects - Zhaka Hidayat Yasir',
+      description:
+        'Projects by Zhaka Hidayat Yasir: storefront and landing page concepts, a clinic CRM, and a university admissions system.',
+    }),
   component: ProjectsPage,
 })
 

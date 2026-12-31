@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import ContactSection from '@/components/sections/ContactSection'
 import Footer from '@/components/Footer'
 import SiteHeader from '@/components/SiteHeader'
+import { seo } from '@/lib/seo'
 
 function ContactPage() {
   return (
@@ -16,6 +17,12 @@ function ContactPage() {
 }
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ meta: [{ title: 'Contact - Zhaka Hidayat Yasir' }] }),
+  head: () =>
+    seo({
+      path: '/contact',
+      title: 'Contact - Zhaka Hidayat Yasir',
+      description:
+        'Get in touch with Zhaka Hidayat Yasir, a fullstack developer in Makassar, Indonesia, about a project or a job.',
+    }),
   component: ContactPage,
 })
